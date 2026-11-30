@@ -25,7 +25,8 @@
       startBtn: 'Empezar a chatear', needOne: 'Déjanos tu correo o tu WhatsApp para poder responderte.',
       hint: 'Así podemos responderte aunque cierres esta ventana.',
       sending: 'Enviando…', err: 'No se pudo enviar. Intenta de nuevo.',
-      translatedFrom: 'Traducido automáticamente del español', seeOriginal: 'ver original', seeTranslation: 'ocultar original'
+      translatedFrom: 'Traducido automáticamente del español', seeOriginal: 'ver original', seeTranslation: 'ocultar original',
+      consentA: 'Acepto la ', consentLink: 'política de privacidad', consentB: ' y autorizo a KEYS a contactarme por correo o WhatsApp.', needConsent: 'Acepta la política de privacidad para empezar a chatear.'
     },
     en: {
       title: 'Chat with KEYS',
@@ -35,7 +36,8 @@
       startBtn: 'Start chatting', needOne: 'Leave your email or WhatsApp so we can reply.',
       hint: 'This way we can reply even if you close this window.',
       sending: 'Sending…', err: 'Could not send. Please try again.',
-      translatedFrom: 'Auto-translated from Spanish', seeOriginal: 'see original', seeTranslation: 'hide original'
+      translatedFrom: 'Auto-translated from Spanish', seeOriginal: 'see original', seeTranslation: 'hide original',
+      consentA: 'I accept the ', consentLink: 'privacy policy', consentB: ' and agree that KEYS may contact me by email or WhatsApp.', needConsent: 'Please accept the privacy policy to start the chat.'
     },
     pt: {
       title: 'Chat com a KEYS',
@@ -45,7 +47,8 @@
       startBtn: 'Começar a conversar', needOne: 'Deixe seu e-mail ou WhatsApp para podermos responder.',
       hint: 'Assim podemos responder mesmo se você fechar esta janela.',
       sending: 'Enviando…', err: 'Não foi possível enviar. Tente novamente.',
-      translatedFrom: 'Traduzido automaticamente do espanhol', seeOriginal: 'ver original', seeTranslation: 'ocultar original'
+      translatedFrom: 'Traduzido automaticamente do espanhol', seeOriginal: 'ver original', seeTranslation: 'ocultar original',
+      consentA: 'Aceito a ', consentLink: 'política de privacidade', consentB: ' e autorizo a KEYS a me contatar por e-mail ou WhatsApp.', needConsent: 'Aceite a política de privacidade para iniciar o chat.'
     },
     fr: {
       title: 'Chat avec KEYS',
@@ -55,7 +58,8 @@
       startBtn: 'Commencer à discuter', needOne: 'Laissez votre e-mail ou WhatsApp pour que nous puissions répondre.',
       hint: 'Ainsi, nous pouvons répondre même si vous fermez cette fenêtre.',
       sending: 'Envoi…', err: 'Échec de l\'envoi. Réessayez.',
-      translatedFrom: 'Traduit automatiquement de l\'espagnol', seeOriginal: 'voir l\'original', seeTranslation: 'masquer l\'original'
+      translatedFrom: 'Traduit automatiquement de l\'espagnol', seeOriginal: 'voir l\'original', seeTranslation: 'masquer l\'original',
+      consentA: 'J\'accepte la ', consentLink: 'politique de confidentialité', consentB: ' et j\'autorise KEYS à me contacter par e-mail ou WhatsApp.', needConsent: 'Veuillez accepter la politique de confidentialité pour commencer.'
     },
     de: {
       title: 'Chat mit KEYS',
@@ -65,7 +69,8 @@
       startBtn: 'Chat starten', needOne: 'Bitte E-Mail oder WhatsApp angeben, damit wir antworten können.',
       hint: 'So können wir antworten, auch wenn Sie dieses Fenster schließen.',
       sending: 'Wird gesendet…', err: 'Senden fehlgeschlagen. Bitte erneut versuchen.',
-      translatedFrom: 'Automatisch aus dem Spanischen übersetzt', seeOriginal: 'Original anzeigen', seeTranslation: 'Original ausblenden'
+      translatedFrom: 'Automatisch aus dem Spanischen übersetzt', seeOriginal: 'Original anzeigen', seeTranslation: 'Original ausblenden',
+      consentA: 'Ich akzeptiere die ', consentLink: 'Datenschutzerklärung', consentB: ' und bin einverstanden, dass KEYS mich per E-Mail oder WhatsApp kontaktiert.', needConsent: 'Bitte akzeptieren Sie die Datenschutzerklärung, um den Chat zu starten.'
     },
     it: {
       title: 'Chat con KEYS',
@@ -75,7 +80,8 @@
       startBtn: 'Inizia a chattare', needOne: 'Lascia la tua email o il WhatsApp per poterti rispondere.',
       hint: 'Così possiamo risponderti anche se chiudi questa finestra.',
       sending: 'Invio…', err: 'Invio non riuscito. Riprova.',
-      translatedFrom: 'Tradotto automaticamente dallo spagnolo', seeOriginal: 'vedi originale', seeTranslation: 'nascondi originale'
+      translatedFrom: 'Tradotto automaticamente dallo spagnolo', seeOriginal: 'vedi originale', seeTranslation: 'nascondi originale',
+      consentA: 'Accetto l\'', consentLink: 'informativa sulla privacy', consentB: ' e autorizzo KEYS a contattarmi via email o WhatsApp.', needConsent: 'Accetta l\'informativa sulla privacy per iniziare la chat.'
     }
   }[LANG];
 
@@ -128,6 +134,8 @@
       '<div><label for="kc-name">' + esc(STR.nameLbl) + '</label><input id="kc-name" type="text" autocomplete="name"></div>' +
       '<div><label for="kc-email">' + esc(STR.emailLbl) + '</label><input id="kc-email" type="email" autocomplete="email"></div>' +
       '<div><label for="kc-phone">' + esc(STR.phoneLbl) + '</label><input id="kc-phone" type="tel" autocomplete="tel"></div>' +
+      '<label class="kc-consent" for="kc-consent"><input id="kc-consent" type="checkbox"> <span>' + esc(STR.consentA) +
+      '<a href="/politica-privacidad.html" target="_blank" rel="noopener">' + esc(STR.consentLink) + '</a>' + esc(STR.consentB) + '</span></label>' +
       '<button id="kc-start" type="button" class="btn btn-main btn-sm" style="width:100%;margin-top:4px">' + esc(STR.startBtn) + '</button>' +
       '</div>';
     $('kc-start').addEventListener('click', function () {
@@ -135,9 +143,10 @@
       var email = $('kc-email').value.trim();
       var phone = $('kc-phone').value.trim();
       if (!email && !phone) { showErr(STR.needOne); return; }
+      if (!$('kc-consent').checked) { showErr(STR.needConsent); $('kc-consent').focus(); return; }
       showErr(null);
       var text = $('kc-input').value.trim() || (LANG === 'en' ? 'Hello, I would like more information.' : 'Hola, quisiera más información.');
-      sendMessage(text, { visitor_name: name, visitor_email: email, visitor_phone: phone });
+      sendMessage(text, { visitor_name: name, visitor_email: email, visitor_phone: phone, data_consent: true });
     });
   }
 

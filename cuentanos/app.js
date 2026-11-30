@@ -126,10 +126,17 @@
   });
 
   // ---------- Archivos ----------
-  function checkFile(file) {
+  // El logo también puede venir en SVG o PDF (formatos comunes de diseñador); las fotos no.
+  const LOGO_EXTRA = ['image/svg+xml', 'application/pdf'];
+  function checkFile(file, kind) {
     const t = (file.type || '').toLowerCase();
     const okByName = /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
-    if (!OK_TYPES.includes(t) && !(t === '' && okByName)) return `“${file.name}” no es una imagen válida. Usa JPG, PNG, WebP o HEIC.`;
+    const logoExtra = kind === 'logo' && (LOGO_EXTRA.includes(t) || /\.(svg|pdf)$/i.test(file.name));
+    if (!logoExtra && !OK_TYPES.includes(t) && !(t === '' && okByName)) {
+      return kind === 'logo'
+        ? `“${file.name}” no es un formato válido. Usa JPG, PNG, WebP, HEIC, SVG o PDF.`
+        : `“${file.name}” no es una imagen válida. Usa JPG, PNG, WebP o HEIC.`;
+    }
     if (file.size > MAX_BYTES * 3) return `“${file.name}” es demasiado pesada (${fmtMB(file.size)}). El máximo es 10 MB.`;
     return '';
   }
@@ -146,6 +153,9 @@
   // Reduce fotos grandes del celular (ahorra datos y evita pasar el límite de 10 MB)
   async function prepare(file) {
     let type = (file.type || '').toLowerCase();
+    // SVG y PDF se suben tal cual (no se redimensionan). El PDF no tiene vista previa.
+    if (type === 'application/pdf' || /\.pdf$/i.test(file.name)) return { blob: file, type: 'application/pdf', canPreview: false };
+    if (type === 'image/svg+xml' || /\.svg$/i.test(file.name)) return { blob: file, type: 'image/svg+xml', canPreview: true };
     if (!type) type = /\.png$/i.test(file.name) ? 'image/png' : /\.webp$/i.test(file.name) ? 'image/webp' : /\.hei[cf]$/i.test(file.name) ? 'image/heic' : 'image/jpeg';
     try {
       const img = await toImage(file);
@@ -165,11 +175,11 @@
   }
 
   async function makeItem(file, kind) {
-    const msg = checkFile(file); if (msg) return { error: msg };
+    const msg = checkFile(file, kind); if (msg) return { error: msg };
     const p = await prepare(file);
     if (p.blob.size > MAX_BYTES) return { error: `“${file.name}” pesa ${fmtMB(p.blob.size)}; el máximo es 10 MB.` };
     const id = uid().slice(0, 8);
-    const ext = ({ 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif' })[p.type] || 'jpg';
+    const ext = ({ 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'image/svg+xml': 'svg', 'application/pdf': 'pdf' })[p.type] || 'jpg';
     return {
       item: {
         id, kind, name: file.name, blob: p.blob, type: p.type, size: p.blob.size,

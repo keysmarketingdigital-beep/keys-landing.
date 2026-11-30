@@ -48,7 +48,11 @@ function unpackMessage(m: string | null) {
   return r ? r[2] : (m ?? "");
 }
 
-function buildHtml(name: string, message: string, landingUrl: string, toName: string) {
+// Página pública de baja (llama a la RPC unsubscribe_contact con el token del contacto).
+const UNSUB_BASE = "https://keysmarketingdigital.com/baja.html?t=";
+const unsubUrl = (token: string | null | undefined) => (token ? UNSUB_BASE + encodeURIComponent(token) : "");
+
+function buildHtml(name: string, message: string, landingUrl: string, toName: string, unsub = "") {
   const greeting = toName ? `Hola ${esc(toName)},` : "Hola,";
   return `
     <html><body style="font-family:Arial,sans-serif;color:#111;max-width:600px;margin:0 auto;padding:24px">
@@ -57,15 +61,19 @@ function buildHtml(name: string, message: string, landingUrl: string, toName: st
       <p style="white-space:pre-wrap">${esc(message)}</p>
       ${landingUrl ? `<p><a href="${esc(landingUrl)}" style="background:#0f172a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Ver más</a></p>` : ""}
       <p style="font-size:12px;color:#666">KEYS Marketing Digital · keysmarketingdigital.com</p>
+      ${unsub ? `<p style="font-size:12px;color:#666">Recibes este correo porque nos dejaste tus datos. ¿No quieres recibir más? <a href="${esc(unsub)}" style="color:#666">Darte de baja</a>.<br>You received this email because you shared your details with us. <a href="${esc(unsub)}" style="color:#666">Unsubscribe</a>.</p>` : ""}
     </body></html>`;
 }
 
-async function brevoSend(to: string, toName: string, subject: string, html: string) {
+async function brevoSend(to: string, toName: string, subject: string, html: string, unsub = "") {
   try {
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": BREVO, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ sender: { email: SENDER_EMAIL, name: SENDER_NAME }, to: [{ email: to, name: toName || "" }], subject, htmlContent: html }),
+      body: JSON.stringify({
+        sender: { email: SENDER_EMAIL, name: SENDER_NAME }, to: [{ email: to, name: toName || "" }], subject, htmlContent: html,
+        ...(unsub ? { headers: { "List-Unsubscribe": `<${unsub}>, <mailto:${SENDER_EMAIL}?subject=Baja>` } } : {}),
+      }),
     });
     if (r.ok) {
       const b = await r.json().catch(() => ({}));
@@ -112,7 +120,7 @@ async function sendCampaign(id: string, force: boolean) {
   if (!c.channel_email) return await finishFail("La campaña no tiene el canal Correo activo.");
 
   const { data: rows } = await admin.from("campaign_recipients")
-    .select("id, contact_id, status, contacts(name, email, folder_id)")
+    .select("id, contact_id, status, contacts(name, email, folder_id, email_opt_in, marketing_consent_at, unsubscribe_token)")
     .eq("campaign_id", id).eq("channel", "email");
   const all = rows ?? [];
   if (!all.length) return await finishFail("No tiene destinatarios guardados (se evita enviarla a todos tus contactos).");
@@ -138,7 +146,14 @@ async function sendCampaign(id: string, force: boolean) {
         failures.push(`${esc(ct.name)} (${esc(ct.email)}) — no pertenece a la carpeta de la campaña`);
         return;
       }
-      const res = await brevoSend(ct.email, ct.name ?? "", c.name, buildHtml(c.name, message, c.landing_url ?? "", ct.name ?? ""));
+      // Se dio de baja (unsubscribe_contact deja email_opt_in=false con fecha): no se le envía.
+      if (ct.email_opt_in === false && ct.marketing_consent_at) {
+        await admin.from("campaign_recipients").update({ status: "fallido", error_message: "Se dio de baja de los correos" }).eq("id", r.id);
+        failures.push(`${esc(ct.name)} (${esc(ct.email)}) — se dio de baja de los correos`);
+        return;
+      }
+      const unsub = unsubUrl(ct.unsubscribe_token);
+      const res = await brevoSend(ct.email, ct.name ?? "", c.name, buildHtml(c.name, message, c.landing_url ?? "", ct.name ?? "", unsub), unsub);
       if (res.ok) {
         sentNow++;
         await admin.from("campaign_recipients").update({ status: "enviado", provider_id: res.id, sent_at: new Date().toISOString(), error_message: null }).eq("id", r.id);

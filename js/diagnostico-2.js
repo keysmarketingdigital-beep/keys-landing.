@@ -372,7 +372,7 @@ function implHTML(d){
    +'</tbody></table></div>';
   h+='<div class="two"><div><h4>Qué necesitamos de tu equipo</h4><ul class="clean"><li>Un responsable por área.</li><li>Muestras de datos o archivos de trabajo, sin información sensible al inicio.</li><li>Una persona de TI o del ERP para las integraciones.</li><li>Disponibilidad para sesiones cortas de revisión.</li></ul></div>'
    +'<div><h4>Lo que acordamos antes de empezar</h4><ul class="clean"><li>Confidencialidad y tratamiento de datos conforme a la Ley 1581.</li><li>Accesos por rol y por persona.</li><li>Alcance y criterios de aceptación por escrito.</li></ul></div></div>';
-  h+='<div class="actions"><a class="btn primary cta-wa no-print" href="https://wa.me/573045550119" target="_blank" rel="noopener">Agendar la sesión por WhatsApp</a><span class="small" style="align-self:center">Keys Digital Solutions · WhatsApp 304 555 0119 · Atención remota</span></div>';
+  h+='<div class="actions"><a class="btn primary cta-wa no-print" href="https://wa.me/573005301009" target="_blank" rel="noopener">Agendar la sesión por WhatsApp</a><span class="small" style="align-self:center">Keys Digital Solutions · WhatsApp 304 555 0119 · Atención remota</span></div>';
   return h;
 }
 function demoCard(){

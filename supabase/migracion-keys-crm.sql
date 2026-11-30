@@ -667,3 +667,12 @@ create policy "admin keys lee archivos" on public.client_lead_files for select t
 create policy "admin keys borra archivos" on public.client_lead_files for delete to authenticated using (public.is_keys_admin());
 create policy "admin keys descarga materiales" on storage.objects for select to authenticated using (bucket_id = 'client-intake' and public.is_keys_admin());
 create policy "admin keys borra materiales" on storage.objects for delete to authenticated using (bucket_id = 'client-intake' and public.is_keys_admin());
+
+-- =====================================================================
+-- 10. (30 nov 2026, ya aplicada) El logo del formulario /cuentanos/ puede ser SVG o PDF.
+--     Bucket privado: solo el administrador descarga; el panel no muestra vista previa
+--     de SVG/PDF (solo descarga), así que un SVG no se ejecuta en el navegador.
+-- =====================================================================
+update storage.buckets
+set allowed_mime_types = array['image/jpeg','image/png','image/webp','image/heic','image/heif','image/svg+xml','application/pdf']
+where id = 'client-intake';

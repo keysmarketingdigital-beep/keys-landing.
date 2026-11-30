@@ -55,4 +55,10 @@ f.addEventListener('submit',function(e){e.preventDefault();
 var n=document.getElementById('n').value.trim(),s=document.getElementById('s').value;
 var t=EN?('Hi, I am '+(n||'a new client')+'. I would like information about: '+s+'.'):('Hola, soy '+(n||'un cliente nuevo')+'. Quiero información sobre: '+s+'.');
 if(window.keysTrackLead)window.keysTrackLead('form');
-window.open('https://wa.me/573045550119?text='+encodeURIComponent(t),'_blank','noopener');});})();
+var num=document.getElementById('s').selectedIndex===2?'573005301009':'573045550119';
+window.open('https://wa.me/'+num+'?text='+encodeURIComponent(t),'_blank','noopener');});})();
+
+/* celular: los botones flotantes (WhatsApp y chat) aparecen al bajar de la portada, para no tapar su texto */
+(function(){var h=document.querySelector('.hxv');if(!h||!window.matchMedia)return;var mq=matchMedia('(max-width:700px)'),r=document.documentElement;
+function u(){r.classList.toggle('en-portada',mq.matches&&window.scrollY<h.offsetHeight*0.55)}
+u();addEventListener('scroll',u,{passive:true});addEventListener('resize',u);})();
