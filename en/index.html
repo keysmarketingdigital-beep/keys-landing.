@@ -122,7 +122,7 @@ footer{padding-block:32px;background:var(--band);color:var(--mut);font-size:13px
 .prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--acc);z-index:30;transition:width .1s linear}
 header.top{transition:box-shadow .3s,background .3s}header.top.hscr{box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.05)}
 html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.rv.in,html.js .rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 .hero .doors{grid-column:1/-1}
 .grad{background:linear-gradient(90deg,var(--acc),#13a594 50%,var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -181,7 +181,7 @@ html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-be
 .cta-band h2{color:#fff}.cta-band .lead{color:#b8b8bd}.cta-band label{color:#e5e5ea}.cta-band input,.cta-band select{background:#2c2c2e;border-color:#3a3a3c;color:#fff}.cta-band .small{color:#8e8e93!important}
 @media(max-width:900px){.hero,.show,.pw,.cta-band{grid-template-columns:1fr}.c3{grid-template-columns:1fr}.f1{left:8px}.f2{right:8px}.cta-band{padding:32px}}
 @media(max-width:600px){.fl{display:none}.tabs{width:100%}.tabs button{flex:1;padding:9px 10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,html.js .rv{opacity:1;transform:none}}
 
 /* portada: marco ampliado */
 .hero-big{grid-template-columns:minmax(0,.78fr) minmax(0,1.42fr);gap:44px}
@@ -561,6 +561,9 @@ html:not(.js) .rv{opacity:1;transform:none}
 #kc-intake .kc-consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--muted);cursor:pointer}
 #kc-intake .kc-consent input{flex:none;width:18px;height:18px;padding:0;margin:1px 0 0;accent-color:var(--acc)}
 #kc-intake .kc-consent a{color:var(--acc);text-decoration:underline}
+/* encabezado: con el selector de idioma e Instagram no caben todos los enlaces; los que se quitan siguen en el menú del celular y en el pie */
+header.top .nav nav a[href="#porque"],header.top .nav nav a[href="#equipo"]{display:none}
+@media(max-width:1180px){header.top .nav nav a[href="#como"],header.top .nav nav a[href$="diagnostico.html"]{display:none}}
 /* zonas táctiles de al menos 44 px */
 .ig,.burger{width:44px;height:44px}.lsw a,.lsw span{height:42px}
 .sc-chips button{min-height:44px}
