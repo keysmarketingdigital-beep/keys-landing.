@@ -676,3 +676,32 @@ create policy "admin keys borra materiales" on storage.objects for delete to aut
 update storage.buckets
 set allowed_mime_types = array['image/jpeg','image/png','image/webp','image/heic','image/heif','image/svg+xml','application/pdf']
 where id = 'client-intake';
+
+-- =====================================================================
+-- 11. (4 dic 2026, YA APLICADA) Bloquear escalada de privilegios en profiles.
+-- Antes: profiles_self_update solo exigía id = auth.uid(), así que cualquier
+-- usuario con cuenta podía ponerse role='admin' y tenant_id de otro negocio.
+-- =====================================================================
+create or replace function public.guard_profile_privileges()
+returns trigger language plpgsql set search_path = public as $$
+begin
+  if current_user not in ('anon','authenticated') then return new; end if;
+  if tg_op = 'INSERT' then
+    if new.role is distinct from 'client' then raise exception 'No autorizado: solo se pueden crear perfiles de cliente'; end if;
+    return new;
+  end if;
+  if new.id is distinct from old.id or new.tenant_id is distinct from old.tenant_id then
+    raise exception 'No autorizado: no se puede cambiar el negocio del perfil';
+  end if;
+  if new.role is distinct from old.role then
+    if old.id = auth.uid() or public.my_role() is distinct from 'developer' or public.my_tenant() is distinct from old.tenant_id then
+      raise exception 'No autorizado: no se puede cambiar el rol';
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists guard_profile_privileges on public.profiles;
+create trigger guard_profile_privileges before insert or update on public.profiles
+  for each row execute function public.guard_profile_privileges();
+revoke insert, update, delete, truncate on public.profiles from anon;
+revoke truncate on public.profiles from authenticated;
