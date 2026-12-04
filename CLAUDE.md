@@ -179,3 +179,26 @@ Los tres bloques pendientes de `supabase/migracion-keys-crm.sql` ya se corrieron
 - `sitemap.xml`: sin la política (es `noindex`), lastmod 2026-11-30.
 - `/cuentanos/`: el logo acepta SVG y PDF (bucket `client-intake` actualizado, sección 10 de la migración); el panel no muestra vista previa de SVG/PDF, solo descarga.
 - Pendientes que dependen de Yeison: nombre de marca único (KEYS Marketing Digital vs Keys Digital Solutions), prueba social (reseñas/fotos del equipo), enlace del perfil de Google Business para `sameAs`, activar "Leaked password protection" en Supabase.
+
+## Ajustes de diseño (4 dic 2026)
+- **Títulos** en Bricolage Grotesque (`/fonts/bricolage-grotesque-latin-wght-normal.woff2`, OFL, declarada en `fonts-landing.css`); Inter solo para texto corrido. Bloque `<style id="tipografia-y-titulos">`.
+- Sin etiquetas pequeñas (`p.eye`) sobre los h2; sin texto en degradé (`.grad` y `.gh .ghn` en color sólido).
+- **Sin resplandores de color**: sombras neutras y cortas en botones y cajas (`<style id="ajustes-diseno-2">`).
+- **Portada**: sin píldora arriba del título; h1 más contenido (máx. 62 px); debajo de los botones, 3 miniaturas del producto (página web, agenda, contabilidad) que llevan a cada galería, y la línea "Atención remota…" como dato pequeño al final.
+- **Menos neón**: fondo oscuro `#0d1417` (antes `#020204`) y turquesa menos saturado `#6fd0c2` (antes `#35e5d0`) en las dos páginas. El video de portada se funde con el fondo con `mix-blend-mode:lighten` en `.hxv-media`.
+- **Tecnología** (`.trust`): lista quieta de 10 herramientas con su uso, sin bucle, sin copias duplicadas y sin íconos (eran íconos genéricos, no logos oficiales).
+- **Sin íconos en cuadritos**: se quitaron de las tarjetas del ecosistema, de la etiqueta "Servicio N de 3" y de las tarjetas de contacto del pie.
+- **Radios con criterio** (`<style id="ajustes-diseno-3">`): botones, chips y etiquetas en píldora; marcos de ejemplos 12 px; tarjetas 10 px; botones de ícono y tarjetas del pie 8 px; campos y miniaturas 6 px. El encabezado 01·02·03 de las galerías y el equipo ya no son tarjetas (solo una línea arriba).
+- **Ritmo de los detalles** (`<style id="ajustes-diseno-4">`): "Ver qué incluye una página web" es una lista con filas (`.dlist`/`.drow-i`), no 4 tarjetas; "Ver qué incluye la agenda" es captura grande del panel (`agenda-keys-1.webp`) + los 3 accesos en lista + una sola frase grande para los negocios (`.dpunch`). Contabilidad sigue con 2 tarjetas.
+- **Títulos propios**: "Diez días hábiles desde que definimos el alcance." (antes "Sin sorpresas…"), "Una contadora y un desarrollador, sin intermediarios." (antes "Las personas detrás de KEYS."), "Precio, tiempos y de quién queda todo." (antes "Lo que suelen preguntar antes de empezar."); enlace de la galería de agenda: "Lo que ven tu cliente, tu equipo y tú" (antes "Cómo funciona la agenda"). Mismo cambio en inglés.
+- **Ecosistema sin "3 pasos" en cajas** (`<style id="ajustes-diseno-5">`, `ol.eco2`): cada etapa es una captura real (odontologia-2, agenda-keys-1, diagnostico-2) + "Primero / Después / Al cierre del mes · servicio", el objetivo como título, la descripción y "Recibes: …" (lo que se entrega). Sin números grandes ni etiqueta "Objetivo". La fila del medio va con la imagen a la derecha.
+
+## Vista de celular tipo app (4 dic 2026, pedido de Yeison)
+- Solo ≤ 760 px. Estilos en `css/app-movil.css` (enlazado al final del `<head>` de `/` y `/en/`) y lógica en `js/app-movil.js` (mismo archivo para los dos idiomas). En computador no se aplica nada.
+- **Glassmorphism** en la barra superior, la tab bar, las hojas inferiores, el snackbar y las tarjetas del bento. **Neumorphism** en los botones (claros y oscuros), el FAB y las opciones de las hojas. **Gradient mesh** de fondo en la portada y en el bento.
+- **Bento grid** (`section.bento`, HTML fijo en los dos idiomas, oculto en computador) justo después de la portada: página web (con captura), agenda (con captura), contabilidad, diagnóstico, 10 días hábiles, ejemplos en vivo y "Escríbenos" (abre la hoja de contacto).
+- **Tab bar** fija abajo: Inicio · Servicios · Ejemplos · Contacto · Más (la hoja "Más" reemplaza al menú hamburguesa en celular). Se marca la sección visible.
+- **FAB** (abajo a la derecha, oculto mientras se ve la portada) → **bottom sheet** con WhatsApp general, WhatsApp de contabilidad, chat en tu idioma, correo e Instagram. Los botones flotantes viejos de WhatsApp y chat se ocultan en celular; el chat se abre desde la hoja.
+- **Snackbar**: "Abriendo WhatsApp…", "Actualizando…" y el tip de deslizar preguntas (una sola vez, `localStorage: keys_swipe_hint`).
+- **Pull to refresh** arriba de todo (recarga la página). **Swipe actions**: deslizar una pregunta frecuente a la izquierda muestra "Preguntar por WhatsApp" con la pregunta escrita.
+- **Parallax** en el video de la portada (se desactiva con "reducir movimiento").
