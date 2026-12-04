@@ -45,6 +45,55 @@
 # El subdominio .netlify.app no debe seguir sirviendo el sitio: redirige al
 # dominio propio (evita contenido duplicado y que los correos/enlaces viejos
 # muestren una URL distinta a la de la marca).
+# Archivos internos (notas, SQL, funciones, flujos): no se publican aunque estén en el repo.
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/AGENTS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/apps-script/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/n8n/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "https://keys-digital.netlify.app/*"
   to = "https://keysmarketingdigital.com/:splat"

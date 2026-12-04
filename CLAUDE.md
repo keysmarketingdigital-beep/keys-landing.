@@ -2,6 +2,8 @@
 
 Landing de servicios de KEYS (Rionegro / Oriente Antioqueño). Un solo `index.html`, sin frameworks.
 
+**Reglas para agentes (diseño sin plantilla, técnica, datos): `AGENTS.md`. Leerlo antes de editar.**
+
 ## Datos del negocio
 - WhatsApp: 3045550119 (+57 304 555 0119)
 - Teléfono de Contabilidad e impuestos: 300 530 1009 (+57), en el pie (tarjetas `.ft-ct`), contacto, JSON-LD `contactPoint` y llms.txt — tiene WhatsApp (confirmado 30 nov 2026): lo usan el botón "Solicitar diagnóstico", la tarjeta del pie, el contacto, el formulario cuando se elige "Contabilidad e impuestos" (`js/landing.js`) y el botón de WhatsApp de `diagnostico.html` (`js/diagnostico-2.js`).
@@ -202,3 +204,11 @@ Los tres bloques pendientes de `supabase/migracion-keys-crm.sql` ya se corrieron
 - **Snackbar**: "Abriendo WhatsApp…", "Actualizando…" y el tip de deslizar preguntas (una sola vez, `localStorage: keys_swipe_hint`).
 - **Pull to refresh** arriba de todo (recarga la página). **Swipe actions**: deslizar una pregunta frecuente a la izquierda muestra "Preguntar por WhatsApp" con la pregunta escrita.
 - **Parallax** en el video de la portada (se desactiva con "reducir movimiento").
+
+## Revisión por página, SEO, IA y velocidad (4 dic 2026)
+- **`CLAUDE.md`, `README.md`, `supabase/`, `apps-script/`, `n8n/` y `scripts/` se estaban publicando** en keysmarketingdigital.com (p. ej. `/CLAUDE.md` respondía 200). No tenían claves secretas, pero sí IDs internos, correos y arquitectura. `netlify.toml` ahora responde 404 a esas rutas (y a `/AGENTS.md`, `/netlify.toml`). Si se agrega otra carpeta interna, sumarla ahí.
+- `AGENTS.md` nuevo: reglas para Claude/Cursor/Lovable (no inventar datos, patrones de diseño prohibidos, dos HTML, CSP, SEO, pruebas). Para Lovable hay que pegarlo en su "Knowledge".
+- Portada: `preload` de `video/keys-marca-poster.webp` con `fetchpriority="high"` (es el LCP). Logo: versión de 300 px `img/marca/logo-keys-claro-verde-300.png` con `width`/`height` en encabezado y pie (`/`, `/en/`, diagnóstico).
+- `diagnostico.html`: description ≤ 160 y JSON-LD `WebPage`.
+- Celular: el selector ES/EN tiene fondo propio y la barra superior es más opaca (.86; con .55 se veía gris sobre el fondo blanco); el aviso de idioma ocupa todo el ancho.
+- Pendiente (no se tocó, falta OK de Yeison): `mantenimiento-web.html`, `politica-privacidad.html`, `gracias.html`, `404.html`, `baja.html` y `/cuentanos/` siguen con el estilo viejo (turquesa neón `#35e5d0`/`#2de2c6`, Space Grotesk/Sora, etiquetas "eyebrow").

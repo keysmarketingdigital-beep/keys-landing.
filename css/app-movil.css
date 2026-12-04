@@ -27,8 +27,10 @@
   body{padding-bottom:calc(var(--am-tab-h) + env(safe-area-inset-bottom,0px))}
 
   /* --- barra superior de vidrio; el menú pasa a la pestaña "Más" --- */
-  header.top{background:rgba(13,20,23,.55)!important;-webkit-backdrop-filter:var(--am-blur);backdrop-filter:var(--am-blur);border-bottom:1px solid var(--am-glass-b)}
+  header.top{background:rgba(13,20,23,.86)!important;-webkit-backdrop-filter:var(--am-blur);backdrop-filter:var(--am-blur);border-bottom:1px solid var(--am-glass-b)}
   header.top .burger,.mnav,.mnav.open{display:none!important}
+  header.top .lsw{background:rgba(13,20,23,.85)}
+  .lang-banner{margin-inline:calc(50% - 50vw)}
 
   /* --- portada con gradient mesh y parallax --- */
   .hxv{background:var(--am-mesh)}
