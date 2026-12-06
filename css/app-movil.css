@@ -82,7 +82,13 @@
   .am-fab svg{width:26px;height:26px}
   html.en-portada .am-fab{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px)}
   .am-fab{transition:transform .2s,opacity .3s}
-  .wa-fl,#kc-btn,#kc-teaser{display:none!important}
+  .wa-fl,#kc-btn{display:none!important}
+  /* Anuncio de Kandy encima del botón flotante (no se muestra mientras se ve la portada) */
+  #kc-teaser{right:max(16px,env(safe-area-inset-right,0px))!important;left:auto!important;bottom:calc(var(--am-tab-h) + 90px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 32px)!important;
+             background:rgba(18,28,32,.86);-webkit-backdrop-filter:var(--am-blur);backdrop-filter:var(--am-blur);border-color:var(--am-glass-b)}
+  #kc-teaser::after{right:22px;bottom:-6px;transform:rotate(135deg);background:rgba(18,28,32,.86)}
+  #kc-teaser-txt{white-space:normal}
+  html.en-portada #kc-teaser{display:none!important}
   #kc-panel{bottom:calc(var(--am-tab-h) + 12px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - 150px)!important}
   #ck-bar{bottom:calc(var(--am-tab-h) + 12px + env(safe-area-inset-bottom,0px))!important}
 

@@ -235,11 +235,18 @@
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('kc-send').click(); }
   });
 
-  // ---- Burbuja "escríbenos en tu idioma" junto al botón (antes de abrir el chat) ----
-  var TEASER_KEY = 'keys_chat_teaser_off';
+  // ---- Burbuja junto al botón (antes de abrir el chat): anuncia a Kandy y que se puede escribir en cualquier idioma ----
+  // Clave nueva para que el anuncio de Kandy aparezca también a quien cerró la burbuja anterior (una sola vez).
+  var TEASER_KEY = 'keys_chat_teaser_kandy_off';
+  var KANDY = { es: '💬 Chatea con Kandy, nuestra asistente IA', en: '💬 Chat with Kandy, our AI assistant', pt: '💬 Converse com a Kandy, nossa assistente de IA',
+    fr: '💬 Discutez avec Kandy, notre assistante IA', de: '💬 Chatten Sie mit Kandy, unserer KI-Assistentin', it: '💬 Chatta con Kandy, la nostra assistente IA' };
+  var KANDY2 = { es: '⚡ Te responde al instante, a cualquier hora', en: '⚡ Instant replies, any time of day', pt: '⚡ Responde na hora, a qualquer momento',
+    fr: '⚡ Réponse immédiate, à toute heure', de: '⚡ Sofortige Antwort, rund um die Uhr', it: '⚡ Risponde subito, a qualsiasi ora' };
   var TEASE = { es: 'Escríbenos en tu idioma', en: 'Write to us in your language', pt: 'Escreva no seu idioma',
     fr: 'Écrivez-nous dans votre langue', de: 'Schreiben Sie uns in Ihrer Sprache', it: 'Scrivici nella tua lingua' };
-  var teaseOrder = [LANG].concat(['es', 'en', 'pt', 'fr', 'de', 'it'].filter(function (l) { return l !== LANG; }));
+  // Primero Kandy en el idioma del visitante, luego "en tu idioma" en varios idiomas.
+  var teaseMsgs = [KANDY[LANG], KANDY2[LANG], '🌐 ' + TEASE[LANG], KANDY[LANG]].concat(
+    ['es', 'en', 'pt', 'fr', 'de', 'it'].filter(function (l) { return l !== LANG; }).map(function (l) { return '🌐 ' + TEASE[l]; }));
   var teaseTimer = null, teaseIdx = 0;
   function teaserOff() { try { return localStorage.getItem(TEASER_KEY) === '1'; } catch (e) { return false; } }
   function hideTeaser(remember) {
@@ -251,13 +258,13 @@
   function showTeaser() {
     if (open || teaserOff()) return;
     var t = $('kc-teaser'), txt = $('kc-teaser-txt');
-    txt.textContent = '🌐 ' + TEASE[teaseOrder[0]];
+    txt.textContent = teaseMsgs[0];
     t.hidden = false; requestAnimationFrame(function () { t.classList.add('on'); });
     teaseTimer = setInterval(function () {
-      teaseIdx = (teaseIdx + 1) % teaseOrder.length;
+      teaseIdx = (teaseIdx + 1) % teaseMsgs.length;
       txt.style.opacity = 0;
-      setTimeout(function () { txt.textContent = '🌐 ' + TEASE[teaseOrder[teaseIdx]]; txt.style.opacity = 1; }, 250);
-    }, 2600);
+      setTimeout(function () { txt.textContent = teaseMsgs[teaseIdx]; txt.style.opacity = 1; }, 250);
+    }, 3200);
   }
   setTimeout(showTeaser, 3500);
   $('kc-teaser-txt').addEventListener('click', function () { $('kc-btn').click(); });

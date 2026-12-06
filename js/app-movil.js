@@ -11,7 +11,7 @@
   var T = EN ? {
     home: 'Home', services: 'Services', examples: 'Examples', contact: 'Contact', more: 'More',
     talk: 'How would you like to talk?', waG: 'WhatsApp · General', waGs: '+57 304 555 0119',
-    waA: 'WhatsApp · Accounting and taxes', waAs: '+57 300 530 1009', chat: 'Chat in your language', chats: 'We reply in your language',
+    waA: 'WhatsApp · Accounting and taxes', waAs: '+57 300 530 1009', chat: 'Chat with Kandy (AI)', chats: 'Instant replies, in your language',
     mail: 'Email', ig: 'Instagram', menu: 'Menu', opening: 'Opening WhatsApp…', refreshing: 'Refreshing…',
     swipeHint: 'Tip: swipe a question to the left to ask us on WhatsApp.', ask: 'Ask on WhatsApp', fab: 'Contact us',
     waGmsg: 'Hi, I would like information about your services', waAmsg: 'Hi, I would like information about accounting and taxes', askMsg: 'Hi, I have a question: ',
@@ -19,7 +19,7 @@
   } : {
     home: 'Inicio', services: 'Servicios', examples: 'Ejemplos', contact: 'Contacto', more: 'Más',
     talk: '¿Cómo prefieres hablar?', waG: 'WhatsApp · Atención general', waGs: '304 555 0119',
-    waA: 'WhatsApp · Contabilidad e impuestos', waAs: '300 530 1009', chat: 'Chat en tu idioma', chats: 'Te respondemos en tu idioma',
+    waA: 'WhatsApp · Contabilidad e impuestos', waAs: '300 530 1009', chat: 'Chatea con Kandy (IA)', chats: 'Te responde al instante, en tu idioma',
     mail: 'Correo', ig: 'Instagram', menu: 'Menú', opening: 'Abriendo WhatsApp…', refreshing: 'Actualizando…',
     swipeHint: 'Tip: desliza una pregunta a la izquierda para preguntarnos por WhatsApp.', ask: 'Preguntar por WhatsApp', fab: 'Contáctanos',
     waGmsg: 'Hola, quiero información sobre sus servicios', waAmsg: 'Hola, quiero información sobre contabilidad e impuestos', askMsg: 'Hola, tengo una pregunta: ',
