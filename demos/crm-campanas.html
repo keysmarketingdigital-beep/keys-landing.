@@ -123,6 +123,7 @@ input[type=date],input[type=time]{color-scheme:dark}
 .mt-bub{max-width:88%;padding:9px 12px;border-radius:11px;font-size:13.5px;line-height:1.45}
 .mt-bub.v{align-self:flex-start;background:var(--inset);border:1px solid var(--line2)}
 .mt-bub.k{align-self:flex-end;background:var(--acc);color:var(--onacc)}
+.mt-bub.k.ia{background:transparent;color:inherit;border:1px dashed var(--acc)}
 .mt-meta{display:block;font-size:10.5px;opacity:.7;margin-top:4px}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--dim);font-size:12px;text-align:center}
 
@@ -335,6 +336,7 @@ body.unlocked #authGate{display:none}
           <h3 id="convTitle" style="font-size:16px"></h3>
           <div style="display:flex;align-items:center;gap:8px">
             <span id="convLang" class="badge" style="font-size:11px"></span>
+            <button class="btn sm ghost" type="button" id="convAiBtn" title="La IA responde al instante; al contestar tú, se pausa sola">🤖 Kandy</button>
             <button class="btn sm danger" type="button" id="convDelBtn" title="Quitar esta conversación de la bandeja">Eliminar chat</button>
           </div>
         </div>
@@ -749,7 +751,7 @@ body.unlocked #authGate{display:none}
     },
     delCat: function (id) { return restDelete('categories', id); },
     conversations: function () {
-      return restGet('chat_conversations?tenant_id=eq.' + TENANT_ID + '&status=neq.eliminada&order=last_message_at.desc&select=id,visitor_name,visitor_lang,last_message_at,contact_id');
+      return restGet('chat_conversations?tenant_id=eq.' + TENANT_ID + '&status=neq.eliminada&order=last_message_at.desc&select=id,visitor_name,visitor_lang,last_message_at,contact_id,ai_enabled,ai_handoff_at');
     },
     convMessages: function (convId) {
       return restGet('chat_messages_widget?conversation_id=eq.' + convId + '&tenant_id=eq.' + TENANT_ID + '&order=created_at.asc');
@@ -760,8 +762,12 @@ body.unlocked #authGate{display:none}
         original_text: originalEs, original_lang: 'es',
         translated_text: translated, translated_lang: visitorLang
       }).then(function () {
-        return restPatch('chat_conversations', convId, { last_message_at: new Date().toISOString() });
+        // Cuando respondes tú, la IA se pausa en esta conversación (la puedes reactivar).
+        return restPatch('chat_conversations', convId, { last_message_at: new Date().toISOString(), ai_enabled: false });
       });
+    },
+    setAi: function (convId, on) {
+      return restPatch('chat_conversations', convId, on ? { ai_enabled: true, ai_handoff_at: null } : { ai_enabled: false });
     },
     unreadCount: function () {
       return restGet('chat_messages_widget?tenant_id=eq.' + TENANT_ID + '&sender=eq.visitante&read_at=is.null&select=conversation_id')
@@ -1534,6 +1540,7 @@ body.unlocked #authGate{display:none}
       return '<div class="item conv-item' + (c.id === activeConvId ? ' on' : '') + '" data-id="' + c.id + '" data-lang="' + esc(c.visitor_lang || 'es') + '">' +
         '<div class="item-top"><span class="item-name">' + esc(c.visitor_name || 'Visitante sin nombre') + '</span>' +
         '<span class="badge">' + esc(langLabel(c.visitor_lang)) + '</span></div>' +
+        (c.ai_handoff_at && c.ai_enabled !== false ? '<div class="item-sub" style="color:var(--warn,#b45309)">🙋 Kandy pidió que respondas tú</div>' : '') +
         '<div class="item-top"><span class="item-sub">' + esc(when) + '</span>' +
         '<button class="btn sm ghost" type="button" data-act="delconv" data-id="' + c.id + '" title="Quitar de la bandeja" style="padding:4px 9px">🗑</button></div></div>';
     }).join('');
@@ -1577,8 +1584,23 @@ body.unlocked #authGate{display:none}
     document.querySelectorAll('.conv-item').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-id') === id); });
     var row = (window.__convs || []).find(function (c) { return c.id === id; });
     $('convTitle').textContent = (row && row.visitor_name) || 'Visitante sin nombre';
+    paintAiBtn(row);
     API.markConvRead(id).then(refreshBadge).catch(function () {});
   }
+  function paintAiBtn(row) {
+    var on = !row || row.ai_enabled !== false;
+    $('convAiBtn').textContent = on ? '🤖 Kandy activa · pausar' : '🤖 Kandy pausada · activar';
+    $('convAiBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  $('convAiBtn').addEventListener('click', function () {
+    if (!activeConvId) return;
+    var row = (window.__convs || []).find(function (c) { return c.id === activeConvId; });
+    var turnOn = row ? row.ai_enabled === false : false;
+    API.setAi(activeConvId, turnOn).then(function () {
+      if (row) { row.ai_enabled = turnOn; if (turnOn) row.ai_handoff_at = null; }
+      paintAiBtn(row); renderConvs(window.__convs || []);
+    }).catch(function (err) { $('convErr').textContent = 'No se pudo cambiar la IA: ' + err.message; });
+  });
   function refreshBadge() {
     API.unreadCount().then(function (n) {
       var el = $('msgsBadge');
@@ -1593,9 +1615,11 @@ body.unlocked #authGate{display:none}
     API.convMessages(activeConvId).then(function (rows) {
       window.__convs = window.__convs || [];
       $('convMsgs').innerHTML = (rows || []).map(function (m) {
-        var cls = m.sender === 'keys' ? 'k' : 'v';
+        var cls = m.sender === 'keys' ? 'k' : (m.sender === 'ia' ? 'k ia' : 'v');
         var txt = m.sender === 'keys' ? m.original_text : m.translated_text; // lo que KEYS ve siempre en español
-        var meta = m.sender === 'visitante' ? ('Traducido del ' + langLabel(m.original_lang).toLowerCase()) : 'Enviado por KEYS';
+        var meta = m.sender === 'visitante' ? ('Traducido del ' + langLabel(m.original_lang).toLowerCase())
+          : m.sender === 'ia' ? ('🤖 Respondió Kandy (IA)' + (m.original_lang && m.original_lang !== 'es' ? ' (en ' + langLabel(m.original_lang).toLowerCase() + ')' : ''))
+          : 'Enviado por KEYS';
         return '<div class="mt-bub ' + cls + '">' + esc(txt).replace(/\n/g, '<br>') + '<span class="mt-meta">' + esc(meta) + '</span></div>';
       }).join('') || '<p style="color:var(--dim);font-size:13px">Sin mensajes todavía.</p>';
       $('convMsgs').scrollTop = $('convMsgs').scrollHeight;
@@ -1622,7 +1646,12 @@ body.unlocked #authGate{display:none}
         });
     translateStep
       .then(function (translated) { return API.sendReply(activeConvId, text, translated, activeConvLang); })
-      .then(function () { $('convReply').value = ''; loadConvMsgs(); refreshConvs(); })
+      .then(function () {
+        $('convReply').value = ''; loadConvMsgs();
+        var row = (window.__convs || []).find(function (c) { return c.id === activeConvId; });
+        if (row) row.ai_enabled = false; paintAiBtn(row);
+        refreshConvs();
+      })
       .catch(function (err) { $('convErr').textContent = err.message === '__cancelado__' ? 'No se envió. Tu texto sigue ahí para reintentar.' : 'No se pudo enviar: ' + err.message; })
       .finally(function () { btn.disabled = false; btn.textContent = 'Enviar respuesta (se traduce sola)'; });
   });

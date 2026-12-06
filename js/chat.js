@@ -26,7 +26,8 @@
       hint: 'Así podemos responderte aunque cierres esta ventana.',
       sending: 'Enviando…', err: 'No se pudo enviar. Intenta de nuevo.',
       translatedFrom: 'Traducido automáticamente del español', seeOriginal: 'ver original', seeTranslation: 'ocultar original',
-      consentA: 'Acepto la ', consentLink: 'política de privacidad', consentB: ' y autorizo a KEYS a contactarme por correo o WhatsApp.', needConsent: 'Acepta la política de privacidad para empezar a chatear.'
+      consentA: 'Acepto la ', consentLink: 'política de privacidad', consentB: ' y autorizo a KEYS a contactarme por correo o WhatsApp.', needConsent: 'Acepta la política de privacidad para empezar a chatear.',
+      aiLabel: 'Kandy · asistente IA de KEYS', typing: 'Escribiendo…', aiNote: 'Te responde al instante Kandy, nuestra asistente con IA; Yeison o Kelly siguen la conversación cuando haga falta.'
     },
     en: {
       title: 'Chat with KEYS',
@@ -37,7 +38,8 @@
       hint: 'This way we can reply even if you close this window.',
       sending: 'Sending…', err: 'Could not send. Please try again.',
       translatedFrom: 'Auto-translated from Spanish', seeOriginal: 'see original', seeTranslation: 'hide original',
-      consentA: 'I accept the ', consentLink: 'privacy policy', consentB: ' and agree that KEYS may contact me by email or WhatsApp.', needConsent: 'Please accept the privacy policy to start the chat.'
+      consentA: 'I accept the ', consentLink: 'privacy policy', consentB: ' and agree that KEYS may contact me by email or WhatsApp.', needConsent: 'Please accept the privacy policy to start the chat.',
+      aiLabel: 'Kandy · KEYS AI assistant', typing: 'Typing…', aiNote: 'Kandy, our AI assistant, replies instantly; Yeison or Kelly take over whenever needed.'
     },
     pt: {
       title: 'Chat com a KEYS',
@@ -48,7 +50,8 @@
       hint: 'Assim podemos responder mesmo se você fechar esta janela.',
       sending: 'Enviando…', err: 'Não foi possível enviar. Tente novamente.',
       translatedFrom: 'Traduzido automaticamente do espanhol', seeOriginal: 'ver original', seeTranslation: 'ocultar original',
-      consentA: 'Aceito a ', consentLink: 'política de privacidade', consentB: ' e autorizo a KEYS a me contatar por e-mail ou WhatsApp.', needConsent: 'Aceite a política de privacidade para iniciar o chat.'
+      consentA: 'Aceito a ', consentLink: 'política de privacidade', consentB: ' e autorizo a KEYS a me contatar por e-mail ou WhatsApp.', needConsent: 'Aceite a política de privacidade para iniciar o chat.',
+      aiLabel: 'Kandy · assistente de IA da KEYS', typing: 'Digitando…', aiNote: 'A Kandy, nossa assistente com IA, responde na hora; Yeison ou Kelly continuam a conversa quando necessário.'
     },
     fr: {
       title: 'Chat avec KEYS',
@@ -59,7 +62,8 @@
       hint: 'Ainsi, nous pouvons répondre même si vous fermez cette fenêtre.',
       sending: 'Envoi…', err: 'Échec de l\'envoi. Réessayez.',
       translatedFrom: 'Traduit automatiquement de l\'espagnol', seeOriginal: 'voir l\'original', seeTranslation: 'masquer l\'original',
-      consentA: 'J\'accepte la ', consentLink: 'politique de confidentialité', consentB: ' et j\'autorise KEYS à me contacter par e-mail ou WhatsApp.', needConsent: 'Veuillez accepter la politique de confidentialité pour commencer.'
+      consentA: 'J\'accepte la ', consentLink: 'politique de confidentialité', consentB: ' et j\'autorise KEYS à me contacter par e-mail ou WhatsApp.', needConsent: 'Veuillez accepter la politique de confidentialité pour commencer.',
+      aiLabel: 'Kandy · assistante IA de KEYS', typing: 'En train d\'écrire…', aiNote: 'Kandy, notre assistante IA, répond tout de suite ; Yeison ou Kelly prennent le relais si besoin.'
     },
     de: {
       title: 'Chat mit KEYS',
@@ -70,7 +74,8 @@
       hint: 'So können wir antworten, auch wenn Sie dieses Fenster schließen.',
       sending: 'Wird gesendet…', err: 'Senden fehlgeschlagen. Bitte erneut versuchen.',
       translatedFrom: 'Automatisch aus dem Spanischen übersetzt', seeOriginal: 'Original anzeigen', seeTranslation: 'Original ausblenden',
-      consentA: 'Ich akzeptiere die ', consentLink: 'Datenschutzerklärung', consentB: ' und bin einverstanden, dass KEYS mich per E-Mail oder WhatsApp kontaktiert.', needConsent: 'Bitte akzeptieren Sie die Datenschutzerklärung, um den Chat zu starten.'
+      consentA: 'Ich akzeptiere die ', consentLink: 'Datenschutzerklärung', consentB: ' und bin einverstanden, dass KEYS mich per E-Mail oder WhatsApp kontaktiert.', needConsent: 'Bitte akzeptieren Sie die Datenschutzerklärung, um den Chat zu starten.',
+      aiLabel: 'Kandy · KI-Assistentin von KEYS', typing: 'Schreibt…', aiNote: 'Kandy, unsere KI-Assistentin, antwortet sofort; Yeison oder Kelly übernehmen bei Bedarf.'
     },
     it: {
       title: 'Chat con KEYS',
@@ -81,7 +86,8 @@
       hint: 'Così possiamo risponderti anche se chiudi questa finestra.',
       sending: 'Invio…', err: 'Invio non riuscito. Riprova.',
       translatedFrom: 'Tradotto automaticamente dallo spagnolo', seeOriginal: 'vedi originale', seeTranslation: 'nascondi originale',
-      consentA: 'Accetto l\'', consentLink: 'informativa sulla privacy', consentB: ' e autorizzo KEYS a contattarmi via email o WhatsApp.', needConsent: 'Accetta l\'informativa sulla privacy per iniziare la chat.'
+      consentA: 'Accetto l\'', consentLink: 'informativa sulla privacy', consentB: ' e autorizzo KEYS a contattarmi via email o WhatsApp.', needConsent: 'Accetta l\'informativa sulla privacy per iniziare la chat.',
+      aiLabel: 'Kandy · assistente IA di KEYS', typing: 'Sta scrivendo…', aiNote: 'Kandy, la nostra assistente IA, risponde subito; Yeison o Kelly continuano la conversazione quando serve.'
     }
   }[LANG];
 
@@ -89,7 +95,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   $('kc-t-title').textContent = STR.title;
-  $('kc-t-note').textContent = STR.note;
+  $('kc-t-note').textContent = STR.note + ' ' + STR.aiNote;
   // Línea extra en otro idioma, para que SIEMPRE se note que el chat es multilingüe
   // (aunque el navegador del visitante esté en español verá también el aviso en inglés).
   $('kc-t-any').textContent = LANG === 'en'
@@ -151,8 +157,8 @@
   }
 
   function bubble(m) {
-    var cls = m.sender === 'visitante' ? 'v' : 'k';
-    var html = '<div class="kc-msg ' + cls + '">' + esc(m.view_text).replace(/\n/g, '<br>');
+    var cls = m.sender === 'visitante' ? 'v' : (m.sender === 'ia' ? 'k ai' : 'k');
+    var html = '<div class="kc-msg ' + cls + '">' + (m.sender === 'ia' ? '<span class="kc-ai-lbl">' + esc(STR.aiLabel) + '</span>' : '') + esc(m.view_text).replace(/\n/g, '<br>');
     if (m.is_translated) {
       html += '<span class="kc-tr" data-orig="' + esc(m.original_text) + '">' + esc(STR.translatedFrom) + ' · ' + esc(STR.seeOriginal) + '</span>';
     }
@@ -191,9 +197,16 @@
     $('kc-send').disabled = true;
     showErr(null);
     var payload = Object.assign({ action: 'send', text: text, conversation_id: convId }, extra || {});
+    // Mientras llega la respuesta (traducción + asistente IA), mostrar el mensaje y "escribiendo…"
+    if (convId) {
+      var b = $('kc-body');
+      b.insertAdjacentHTML('beforeend', '<div class="kc-msg v">' + esc(text).replace(/\n/g, '<br>') + '</div><div class="kc-msg k kc-typing" aria-live="polite">' + esc(STR.typing) + '</div>');
+      b.scrollTop = b.scrollHeight;
+      $('kc-input').value = '';
+    }
     call(payload).then(function (res) {
       sending = false; $('kc-send').disabled = false;
-      if (!res.ok) { showErr((res.data && res.data.detail) || STR.err); return; }
+      if (!res.ok) { var ty = document.querySelector('#kc-body .kc-typing'); if (ty) { ty.previousElementSibling && ty.previousElementSibling.remove(); ty.remove(); $('kc-input').value = text; } showErr((res.data && res.data.detail) || STR.err); return; }
       if (!convId) {
         convId = res.data.conversation_id;
         try {
@@ -207,6 +220,7 @@
       if (!pollTimer) pollTimer = setInterval(poll, 4000);
     }).catch(function () {
       sending = false; $('kc-send').disabled = false;
+      var ty = document.querySelector('#kc-body .kc-typing'); if (ty) { ty.previousElementSibling && ty.previousElementSibling.remove(); ty.remove(); $('kc-input').value = text; }
       showErr(STR.err);
     });
   }

@@ -705,3 +705,11 @@ create trigger guard_profile_privileges before insert or update on public.profil
   for each row execute function public.guard_profile_privileges();
 revoke insert, update, delete, truncate on public.profiles from anon;
 revoke truncate on public.profiles from authenticated;
+
+-- =====================================================================
+-- 12. (6 dic 2026, YA APLICADA) Kandy, asistente con IA (Gemini) en el chat.
+-- =====================================================================
+alter table public.chat_messages_widget drop constraint chat_messages_widget_sender_check;
+alter table public.chat_messages_widget add constraint chat_messages_widget_sender_check check (sender = any (array['visitante','keys','ia']));
+alter table public.chat_conversations add column if not exists ai_enabled boolean not null default true;
+alter table public.chat_conversations add column if not exists ai_handoff_at timestamptz;
