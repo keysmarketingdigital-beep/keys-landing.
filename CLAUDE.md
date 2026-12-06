@@ -230,3 +230,7 @@ Los tres bloques pendientes de `supabase/migracion-keys-crm.sql` ya se corrieron
 - **Topes**: 30 respuestas por conversación y 400 al día en total. A Gemini solo va el texto de la conversación (nunca nombre, correo ni teléfono).
 - **Privacidad**: la política (sección 4) menciona a Kandy/Gemini. En la capa gratis de Gemini, Google puede usar los mensajes para mejorar sus productos y revisarlos personas; con facturación activa (capa de pago) no. Recomendado activar facturación en Google AI Studio.
 - Base: sección 12 de `supabase/migracion-keys-crm.sql` (sender `ia`, `ai_enabled`, `ai_handoff_at`), ya aplicada.
+
+## Tipografía de lectura y contraste en oscuro (6 dic 2026)
+- **Texto corrido en IBM Plex Sans** (OFL, `@fontsource/ibm-plex-sans@5.1.0`, `/fonts/ibm-plex-sans-latin-{400,500,600,700}-normal.woff2`, declarada en `fonts-landing.css`, con `preload` de 400 y 600) en vez de Inter, en `/`, `/en/` y `css/app-movil.css`. Títulos, botones y menú siguen en Bricolage Grotesque. Los archivos de Inter quedan en `/fonts/` sin usarse en la landing (otras páginas aún los usan).
+- **Contraste ≥ 7:1 en texto de lectura sobre fondo oscuro**: `<style id="contraste-oscuro">` (los dos HTML): texto pequeño de la banda de contacto `#8e8e93` → `#aaaaaf` (6,0 → 8,4:1) y la línea "Atención remota…" de la portada `#8e9aa0` → `#aeb9be` (6,5 → 9,3:1). Celular: la barra de pestañas pasó de `rgba(13,20,23,.62)` a `.94`, porque sobre secciones blancas sus etiquetas quedaban en 2,3:1. Los botones turquesa con texto blanco (5,2:1) no se tocaron.
