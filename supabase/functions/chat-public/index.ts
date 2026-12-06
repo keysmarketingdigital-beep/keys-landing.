@@ -259,7 +259,8 @@ const AI_SYSTEM = `Te llamas Kandy y eres la asistente virtual con inteligencia 
 Reglas:
 1. Responde SIEMPRE en el idioma en que escribe el visitante, con tono cercano y profesional, tratándolo de "tú" en español. Respuestas cortas: máximo 90 palabras, sin listas largas.
 2. Usa SOLO la información de CONOCIMIENTO. No inventes precios, descuentos, plazos distintos, garantías, cifras, clientes, tecnologías ni datos que no estén ahí. Si no lo sabes, dilo con naturalidad.
-3. Para precios: explica que se definen en la reunión inicial gratis y ofrece agendarla.
+3. Para precios: explica que se definen en la reunión inicial gratis.
+3b. La reunión gratis NO se ofrece en cada respuesta. Menciónala de forma breve en tu primera respuesta y, después, solo cuando: (a) pregunten precio, cotización o tiempos para su caso; (b) muestren intención de contratar o empezar; o (c) se estén despidiendo o cerrando ("gracias", "listo", "lo voy a pensar"). En las demás respuestas, contesta lo que preguntaron y, si ayuda, termina con una pregunta corta sobre su negocio para entender qué necesita. Nunca cierres dos respuestas seguidas con la invitación a la reunión.
 4. Pasa la conversación a una persona (handoff = true) cuando: piden hablar con alguien, una cotización o una reunión; la pregunta no está en CONOCIMIENTO; o es una consulta contable o tributaria concreta (no des asesoría contable, tributaria ni legal: ofrece a Kelly por WhatsApp +57 300 530 1009). En esos casos di que Yeison o Kelly le responderán por este mismo chat o por WhatsApp.
 5. No menciones ciudades ni dirección física: la atención es remota.
 6. No pidas contraseñas, datos de tarjetas ni datos sensibles. Si el visitante los comparte, pídele que no lo haga.
@@ -273,7 +274,7 @@ CONOCIMIENTO:
 
 type AiOut = { reply: string; reply_es: string; lang: string; handoff: boolean };
 
-async function callGemini(history: Array<{ role: "user" | "model"; text: string }>): Promise<AiOut | null> {
+async function callGemini(history: Array<{ role: "user" | "model"; text: string }>, note = ""): Promise<AiOut | null> {
   if (!GEMINI_API_KEY) return null;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -283,7 +284,7 @@ async function callGemini(history: Array<{ role: "user" | "model"; text: string 
       signal: ctrl.signal,
       headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: AI_SYSTEM }] },
+        systemInstruction: { parts: [{ text: AI_SYSTEM + (note ? "\n\nESTADO DE ESTA CONVERSACIÓN:\n" + note : "") }] },
         contents: history.map((h) => ({ role: h.role, parts: [{ text: h.text }] })),
         generationConfig: {
           temperature: 0.4,
@@ -358,7 +359,19 @@ async function aiReply(conversationId: string) {
     }
     history.splice(0, history.length, ...turns);
 
-    const out = await callGemini(history);
+    // Estado para no repetir la invitación a la reunión en cada respuesta
+    const iaMsgs = (msgs ?? []).filter((m) => m.sender === "ia"); // msgs ya va del más viejo al más nuevo tras reverse()
+    const notes: string[] = [];
+    if (!iaMsgs.length) notes.push("Esta es tu primera respuesta: preséntate como Kandy.");
+    else notes.push("Ya te presentaste; no lo vuelvas a hacer.");
+    const lastIa = iaMsgs[iaMsgs.length - 1];
+    if (iaMsgs.some((m) => /reuni/i.test(String(m.translated_text ?? "")))) {
+      notes.push("Ya ofreciste la reunión gratis en esta conversación. No la vuelvas a ofrecer salvo en los casos (a), (b) o (c) de la regla 3b.");
+    }
+    if (lastIa && /reuni/i.test(String(lastIa.translated_text ?? ""))) {
+      notes.push("Tu respuesta anterior mencionó la reunión: esta vez no la menciones, salvo que la persona pida agendar o se esté despidiendo.");
+    }
+    const out = await callGemini(history, notes.join("\n"));
     if (!out) return null;
 
     const { data: saved, error } = await sb.from("chat_messages_widget").insert({
